@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "閒魚詳情增強",
+  "version": "1.0",
+  "description": "顯示閒魚商品頁面 API 返回但網頁未展示的詳細數據，如上架日期、瀏覽次數、賣家資訊等",
+  "permissions": [],
+  "host_permissions": [
+    "https://www.goofish.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.goofish.com/item*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["https://www.goofish.com/*"]
+    }
+  ],
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
